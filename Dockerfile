@@ -17,9 +17,9 @@ RUN CGO_ENABLED=0 GOOS=${TARGETOS:-linux} GOARCH=${TARGETARCH:-amd64} \
     go build -ldflags="-w -s" -o /notify-klipper ./cmd/notify-klipper
 
 # Stage 2: Minimal runtime container
-FROM alpine:3.20
+FROM alpine:3.25
 
-RUN apk add --no-cache ca-certificates tzdata && \
+RUN apk upgrade --no-cache && apk add --no-cache ca-certificates tzdata && \
     addgroup -S appgroup && adduser -S appuser -G appgroup
 
 WORKDIR /app
